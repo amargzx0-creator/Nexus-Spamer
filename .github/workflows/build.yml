@@ -24,19 +24,23 @@ jobs:
       - name: Install Buildozer and Cython
         run: |
           python3 -m pip install --upgrade pip
-          pip install buildozer cython
+          pip install buildozer==1.5.0 cython
+          
+      - name: Clean Buildozer Cache
+        run: |
+          rm -rf ~/.buildozer
           
       - name: Build with Buildozer
         env:
           APP_ANDROID_ACCEPT_SDK_LICENSE: 1
-          ANDROID_API: 33
-          ANDROID_MINAPI: 21
-          ANDROID_BUILD_TOOLS: 34.0.0
         run: |
           buildozer -v android debug
           
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Create Release and Upload APK
+        uses: softprops/action-gh-release@v1
         with:
-          name: NexusSpamer-APK
-          path: bin/*.apk
+          tag_name: v${{ github.run_number }}
+          name: NexusSpamer Release v${{ github.run_number }}
+          files: bin/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
