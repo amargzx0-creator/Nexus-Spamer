@@ -27,8 +27,12 @@ jobs:
           pip install buildozer cython
           
       - name: Build with Buildozer
+        env:
+          APP_ANDROID_ACCEPT_SDK_LICENSE: 1
+          ANDROID_API: 33
+          ANDROID_MINAPI: 21
+          ANDROID_BUILD_TOOLS: 34.0.0
         run: |
-          export APP_ANDROID_ACCEPT_SDK_LICENSE=1
           buildozer -v android debug
           
       - name: Upload APK
